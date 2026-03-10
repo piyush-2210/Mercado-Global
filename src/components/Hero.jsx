@@ -9,7 +9,7 @@ const FloatingCard = ({ delay, title, price, origin, dest, type, children }) => 
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay, duration: 0.8 }}
         whileHover={{ y: -5 }}
-        className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl w-full max-w-sm mb-4 shadow-lg"
+        className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl w-full max-w-[280px] sm:max-w-sm mx-auto lg:mx-0 mb-4 shadow-lg text-left"
     >
         <div className="flex justify-between items-start mb-2">
             <div className="flex items-center gap-2">
@@ -58,40 +58,40 @@ const Hero = () => {
                                 <span className="text-sm font-medium tracking-wide">Live Trade Alert: 42 New Orders</span>
                             </div>
 
-                            <h1 className="text-6xl md:text-7xl lg:text-[5.5rem] font-serif font-medium leading-[1.1] mb-6">
+                            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-serif font-medium leading-[1.1] mb-6 mt-8 sm:mt-0">
                                 Where <span className="text-mg-orange italic font-light">Europe</span><br />
                                 meets India's<br />
                                 harvest.
                             </h1>
 
-                            <p className="text-lg text-white/80 font-light max-w-lg mb-10 leading-relaxed">
+                            <p className="text-base sm:text-lg text-white/80 font-light max-w-lg mb-8 sm:mb-10 leading-relaxed">
                                 Connect directly with vetted suppliers in Europe and India. Skip the intermediaries, expand your reach, and trade agricultural products transparently.
                             </p>
 
-                            <div className="flex flex-wrap items-center gap-4 mb-16">
-                                <button className="bg-mg-orange text-white px-8 py-4 rounded-full font-medium hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/30">
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 sm:mb-16">
+                                <button className="w-full sm:w-auto bg-mg-orange text-white px-8 py-4 rounded-full font-medium hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/30">
                                     Browse Products
                                 </button>
-                                <button className="bg-transparent border border-white/30 text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 transition-all">
+                                <button className="w-full sm:w-auto bg-transparent border border-white/30 text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 transition-all">
                                     Register as Producer
                                 </button>
                             </div>
 
                             {/* Stats */}
-                            <div className="flex items-center gap-10">
-                                <div>
-                                    <h3 className="text-3xl font-serif mb-1">420+</h3>
-                                    <p className="text-xs text-white/60 uppercase tracking-widest font-semibold">Active Sellers</p>
+                            <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-10 w-full">
+                                <div className="text-center sm:text-left">
+                                    <h3 className="text-2xl sm:text-3xl font-serif mb-1">420+</h3>
+                                    <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-widest font-semibold">Active Sellers</p>
                                 </div>
-                                <div className="w-px h-10 bg-white/20"></div>
-                                <div>
-                                    <h3 className="text-3xl font-serif mb-1">12</h3>
-                                    <p className="text-xs text-white/60 uppercase tracking-widest font-semibold">Countries</p>
+                                <div className="w-px h-8 sm:h-10 bg-white/20"></div>
+                                <div className="text-center sm:text-left">
+                                    <h3 className="text-2xl sm:text-3xl font-serif mb-1">12</h3>
+                                    <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-widest font-semibold">Countries</p>
                                 </div>
-                                <div className="w-px h-10 bg-white/20"></div>
-                                <div>
-                                    <h3 className="text-3xl font-serif mb-1">€2.4M</h3>
-                                    <p className="text-xs text-white/60 uppercase tracking-widest font-semibold">Trade Volume</p>
+                                <div className="w-px h-8 sm:h-10 bg-white/20"></div>
+                                <div className="text-center sm:text-left">
+                                    <h3 className="text-2xl sm:text-3xl font-serif mb-1">€2.4M</h3>
+                                    <p className="text-[10px] sm:text-xs text-white/60 uppercase tracking-widest font-semibold">Trade Volume</p>
                                 </div>
                             </div>
 
@@ -99,8 +99,8 @@ const Hero = () => {
                     </div>
 
                     {/* Right Content - Floating Cards */}
-                    <div className="lg:w-1/2 relative flex justify-end">
-                        <div className="w-full max-w-md">
+                    <div className="lg:w-1/2 relative flex justify-center lg:justify-end mt-16 lg:mt-0 w-full">
+                        <div className="w-full max-w-sm sm:max-w-md flex flex-col items-center lg:items-end">
                             <FloatingCard
                                 delay={0.2}
                                 type={products[0].type}
@@ -109,7 +109,7 @@ const Hero = () => {
                                 dest={products[0].dest}
                                 price={products[0].price}
                             />
-                            <div className="ml-12">
+                            <div className="ml-0 sm:ml-12 lg:-ml-8 self-center lg:self-auto w-full flex justify-center lg:block">
                                 <FloatingCard
                                     delay={0.4}
                                     type={products[1].type}
@@ -136,9 +136,9 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                    className="mt-20 bg-white rounded-2xl p-4 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4 max-w-5xl"
+                    className="mt-16 lg:mt-20 bg-white rounded-2xl p-4 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4 max-w-5xl"
                 >
-                    <div className="flex-1 w-full flex items-center gap-3 px-4 border-r border-gray-100">
+                    <div className="flex-1 w-full flex items-center gap-3 px-4 border-b md:border-b-0 md:border-r border-gray-100 pb-4 md:pb-0">
                         <Search className="text-gray-400" size={20} />
                         <input
                             type="text"
@@ -147,8 +147,8 @@ const Hero = () => {
                         />
                     </div>
 
-                    <div className="w-full md:w-auto flex flex-col sm:flex-row items-center gap-4">
-                        <div className="flex items-center gap-4 px-4">
+                    <div className="w-full md:w-auto flex flex-col sm:flex-row items-center gap-4 pt-2 md:pt-0">
+                        <div className="flex items-center justify-center w-full sm:w-auto gap-4 px-4 pb-4 sm:pb-0">
                             <button className="flex items-center gap-2 text-gray-600 font-medium text-sm hover:text-mg-green transition-colors">
                                 Origin <ChevronDown size={16} />
                             </button>
